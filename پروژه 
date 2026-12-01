@@ -1,0 +1,181 @@
+<?php
+$topic = '';
+if (isset($_GET['topic'])) {
+    $topic = $_GET['topic'];
+}
+?>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>درس مباحث ویژه ۱</title>
+    <style>
+        body {
+            font-family: Tahoma;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            margin: 0;
+            padding-top: 30px;
+        }
+        .box {
+            width: 80%;
+            height: 550px;
+            background-color: white;
+            margin: auto;
+            border: none;
+            border-radius: 15px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+        }
+        header {
+            height: 80px;
+            background: linear-gradient(90deg, #263b70, #465b9c);
+            border-bottom: 4px solid #a99af5;
+            text-align: center;
+            color: white;
+            border-radius: 15px 15px 0 0;
+        }
+        header h2 {
+            padding-top: 25px;
+            margin: 0;
+        }
+        .main {
+            padding: 20px;
+            height: 350px;
+            text-align: right;
+        }
+        footer {
+            height: 60px;
+            background-color: #263b70;
+            color: white;
+            border-top: 4px solid #a99af5;
+            text-align: center;
+            padding-top: 20px;
+            border-radius: 0 0 15px 15px;
+        }
+        .menu {
+            position: relative;
+            display: inline-block;
+        }
+        .menu button {
+            background: linear-gradient(90deg, #465b9c, #667eea);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            padding: 10px 20px;
+            font-size: 18px;
+            cursor: pointer;
+            font-family: Tahoma;
+        }
+        .menu button:hover {
+            background: #764ba2;
+        }
+        .list {
+            display: none;
+            position: absolute;
+            right: 0;
+            background-color: white;
+            width: 220px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.15);
+            z-index: 1;
+            overflow: hidden;
+        }
+        .list a {
+            display: block;
+            padding: 12px;
+            text-decoration: none;
+            color: #263b70;
+            border-bottom: 1px solid #eeeeee;
+        }
+        .list a:hover {
+            background-color: #eeeaff;
+            color: #764ba2;
+        }
+        .show {
+            display: block;
+        }
+        .content {
+            border: 1px solid #d5d9f0;
+            border-right: 5px solid #667eea;
+            background: linear-gradient(135deg, #f3f4ff, #f9f5ff);
+            width: 60%;
+            min-height: 180px;
+            margin-top: 40px;
+            margin-right: 0;
+            padding: 15px;
+            text-align: right;
+            border-radius: 10px;
+            color: #263b70;
+            font-size: 18px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.07);
+        }
+    </style>
+</head>
+<body>
+<div class="box">
+<header>
+    <h2>درس مباحث ویژه ۱</h2>
+</header>
+
+<div class="main">
+    <div class="menu">
+        <button onclick="myFunction()">Menu</button>
+
+        <div class="list" id="myList">
+
+            <a href="#" onclick="sessionMenu(); return false;">
+                جلسه ۷ ▼
+            </a>
+
+            <div id="session7" style="display:none;">
+                <a href="?topic=1">آرایه های چند بعدی</a>
+                <a href="?topic=2">آرایه های عددی</a>
+                <a href="?topic=3">آرایه های انجمنی</a>
+            </div>
+
+            <a href="#">جلسه ۸</a>
+
+            <a href="#">جلسه ۹</a>
+
+        </div>
+    </div>
+
+    <div class="content">
+        <?php
+        if ($topic == '1') {
+            echo "آرایه های چند بعدی";
+        }
+        elseif ($topic == '2') {
+            echo "آرایه های عددی";
+        }
+        elseif ($topic == '3') {
+            echo "آرایه های انجمنی";
+        }
+        else {
+            echo "به سایت خوش آمدید";
+        }
+        ?>
+    </div>
+</div>
+<footer>
+    امیرحسین تقوائی
+</footer>
+</div>
+<script>
+function myFunction() {
+    document.getElementById("myList").classList.toggle("show");
+}
+
+function sessionMenu() {
+    var x = document.getElementById("session7");
+
+    if (x.style.display == "none") {
+        x.style.display = "block";
+    }
+    else {
+        x.style.display = "none";
+    }
+}
+</script>
+
+</body>
+</html>
